@@ -1,0 +1,78 @@
+﻿@model MidTerm.Models.Product
+
+@{
+    ViewBag.Title = "Create Product";
+}
+
+<h2>Create Product</h2>
+<h6> Care to create the best Product</h6>
+
+@using (Html.BeginForm("Create", "Products", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ProductName)
+        @Html.TextBoxFor(model => model.ProductName, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.ProductName)
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Category")
+        @Html.DropDownListFor(
+            model => model.CategoryId,
+            (SelectList)ViewBag.Categories,
+            "Select Category",
+            new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.CategoryId)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.PurchasePrice)
+        @Html.TextBoxFor(model => model.PurchasePrice,
+            new { @class = "form-control", type = "number", step = "0.01" })
+        @Html.ValidationMessageFor(model => model.PurchasePrice)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.SalePrice)
+        @Html.TextBoxFor(model => model.SalePrice,
+            new { @class = "form-control", type = "number", step = "0.01" })
+        @Html.ValidationMessageFor(model => model.SalePrice)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Quantity)
+        @Html.TextBoxFor(model => model.Quantity,
+            new { @class = "form-control", type = "number", min = "0" })
+        @Html.ValidationMessageFor(model => model.Quantity)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.MinimumStock)
+        @Html.TextBoxFor(model => model.MinimumStock,
+            new { @class = "form-control", type = "number", min = "0" })
+        @Html.ValidationMessageFor(model => model.MinimumStock)
+    </div>
+
+    <div class="form-group">
+        @Html.CheckBoxFor(model => model.IsActive)
+        @Html.LabelFor(model => model.IsActive)
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary">
+        Save
+    </button>
+}
+
+<br />
+
+@Html.ActionLink("Back to List", "Index")
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

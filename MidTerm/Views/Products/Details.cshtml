@@ -1,0 +1,64 @@
+﻿@model MidTerm.Models.Product
+
+@using System.Globalization
+
+@{
+    ViewBag.Title = "Product Details";
+    CultureInfo ca = new CultureInfo("en-CA");
+}
+
+<h2>Product Details</h2>
+<h6>Care to give the best Costurmer Services</h6>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Product ID</th>
+        <td>@Model.ProductId</td>
+    </tr>
+    <tr>
+        <th>Product Name</th>
+        <td>@Model.ProductName</td>
+    </tr>
+    <tr>
+        <th>Category ID</th>
+        <td>@Model.CategoryId</td>
+    </tr>
+    <tr>
+        <th>Category</th>
+        <td>@Model.CategoryName</td>
+    </tr>
+    <tr>
+        <th>Purchase Price</th>
+        <td>@Model.PurchasePrice.ToString("C", ca)</td>
+    </tr>
+    <tr>
+        <th>Sale Price</th>
+        <td>@Model.SalePrice.ToString("C", ca)</td>
+    </tr>
+    <tr>
+        <th>Quantity</th>
+        <td>@Model.Quantity</td>
+    </tr>
+    <tr>
+        <th>Minimum Stock</th>
+        <td>@Model.MinimumStock</td>
+    </tr>
+    <tr>
+        <th>Is Active</th>
+        <td>@Model.IsActive</td>
+    </tr>
+    <tr>
+        <th>Inventory Value</th>
+        <td>@Model.InventoryValue.ToString("C", ca)</td>
+    </tr>
+    <tr>
+        <th>Stock Status</th>
+        <td>@Model.StockStatus</td>
+    </tr>
+</table>
+
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.ProductId })
+    |
+    @Html.ActionLink("Back to List", "Index")
+</p>

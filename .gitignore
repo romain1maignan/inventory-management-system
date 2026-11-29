@@ -1,0 +1,23 @@
+# Visual Studio user/machine-specific files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+# Build output and dependency caches
+**/bin/
+**/obj/
+packages/
+TestResults/
+# Local database files and secrets
+*.mdf
+*.ldf
+*.bak
+*.pfx
+*.p12
+*.snk
+.env
+.env.*
+# OS / IDE
+.DS_Store
+Thumbs.db

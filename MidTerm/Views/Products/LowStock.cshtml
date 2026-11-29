@@ -1,0 +1,33 @@
+﻿@model IEnumerable<MidTerm.Models.Product>
+
+@{
+    ViewBag.Title = "Low Stock Products";
+}
+
+<h2>Low Stock Products</h2>
+<h6>Care to Reload our Inventory</h6>
+
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>All Product Name</th>
+        <th>Category</th>
+        <th>Quantity</th>
+        <th>Minimum Stock</th>
+        <th>Status</th>
+    </tr>
+
+    @foreach (var product in Model)
+    {
+        <tr>
+            <td>@product.ProductId</td>
+            <td>@product.ProductName</td>
+            <td>@product.CategoryName</td>
+            <td>@product.Quantity</td>
+            <td>@product.MinimumStock</td>
+            <td>@product.StockStatus</td>
+        </tr>
+    }
+</table>
+
+@Html.ActionLink("Back to List", "Index")

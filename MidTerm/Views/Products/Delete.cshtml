@@ -1,0 +1,51 @@
+﻿@model MidTerm.Models.Product
+
+@using System.Globalization
+
+@{
+    ViewBag.Title = "Delete Product";
+    CultureInfo ca = new CultureInfo("en-CA");
+}
+
+<h2>Delete Product</h2>
+<h6>Care what you always delete</h6>
+
+
+<h3>Are you sure you want to delete this product?</h3>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Product ID</th>
+        <td>@Model.ProductId</td>
+    </tr>
+    <tr>
+        <th>Product Name</th>
+        <td>@Model.ProductName</td>
+    </tr>
+    <tr>
+        <th>Category</th>
+        <td>@Model.CategoryName</td>
+    </tr>
+    <tr>
+        <th>Sale Price</th>
+        <td>@Model.SalePrice.ToString("C", ca)</td>
+    </tr>
+    <tr>
+        <th>Quantity</th>
+        <td>@Model.Quantity</td>
+    </tr>
+</table>
+
+@using (Html.BeginForm("Delete", "Products",
+    new { id = Model.ProductId }, FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <button type="submit" class="btn btn-danger">
+        Delete
+    </button>
+}
+
+<br />
+
+@Html.ActionLink("Back to List", "Index")

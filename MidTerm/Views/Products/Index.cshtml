@@ -1,0 +1,95 @@
+﻿@model IEnumerable<MidTerm.Models.Product>
+
+@using System.Globalization
+
+@{
+    ViewBag.Title = "Products";
+    CultureInfo ca = new CultureInfo("en-CA");
+}
+
+<h2>Products</h2>
+<h6>Care to serve your slef and each other</h6>
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <p class="text-danger">@ViewBag.ErrorMessage</p>
+}
+
+@using (Html.BeginForm("Index", "Products", FormMethod.Get))
+{
+    <p>
+        Product Name:
+
+        <input type="text" name="keyword" value="@ViewBag.Keyword" />
+
+        Category:
+
+        @Html.DropDownList(
+            "categoryId",
+            (SelectList)ViewBag.Categories,
+            "All Categories")
+
+        <input type="submit" value="Search" />
+
+        @Html.ActionLink("Clear Filter", "Index")
+    </p>
+}
+
+<p>
+    @Html.ActionLink("Create New Product", "Create")
+    |
+    @Html.ActionLink("Low Stock Products", "LowStock")
+</p>
+
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Product</th>
+        <th>Category</th>
+        <th>Sale Price</th>
+        <th>Quantity</th>
+        <th>Stock Status</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var product in Model)
+    {
+        <tr>
+            <td>@product.ProductId</td>
+            <td>@product.ProductName</td>
+            <td>@product.CategoryName</td>
+            <td>@product.SalePrice.ToString("C", ca)</td>
+            <td>@product.Quantity</td>
+            <td>@product.StockStatus</td>
+
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id = product.ProductId })
+                |
+                @Html.ActionLink("Details", "Details", new { id = product.ProductId })
+                |
+                @Html.ActionLink("Delete", "Delete", new { id = product.ProductId })
+            </td>
+        </tr>
+    }
+</table>
+
+<h3>Inventory Summary</h3>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Inventory Summary</th>
+        <th>Value</th>
+    </tr>
+    <tr>
+        <td>Total Products</td>
+        <td>@ViewBag.TotalProducts</td>
+    </tr>
+    <tr>
+        <td>Total Stock Quantity</td>
+        <td>@ViewBag.TotalQuantity</td>
+    </tr>
+    <tr>
+        <td>Total Inventory Value</td>
+        <td>@(((decimal)ViewBag.TotalInventoryValue).ToString("C", ca))</td>
+    </tr>
+</table>
